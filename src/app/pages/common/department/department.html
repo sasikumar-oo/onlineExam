@@ -1,0 +1,137 @@
+<p-confirmdialog />
+<p-toast />
+<div class="card" *ngIf="PageState !=0">
+    <div class="card-header">
+        <div class="flex">
+            <div class="col-6 relative">
+                <button (click)="PageState=0" pButton pRipple severity="primary" icon="pi pi-chevron-left">
+
+                    <span pButtonLabel>Back</span>
+                </button>
+                <span class="fw-bold px-3 text-xl">Department</span>
+                <p-tag severity="info" class="absolute" [value]="getBadge()" />
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <form (ngSubmit)="formPage.form.valid &&onSubmit(formPage)" #formPage="ngForm">
+            <div class="formgrid grid mt-4">
+
+                <div class="field col-6 flex flex-column">
+                    <label for="DepartmentName">Department Name</label>
+                    <input id="DepartmentName" type="text" (keypress)="Validation.AlphaNumeric($event)"
+                        placeholder="Department Name" required [(ngModel)]="model.DepartmentName"
+                        #DepartmentName="ngModel" name="DepartmentName" maxlength="100" variant="filled" pInputText>
+                    <small class="text-red-400" *ngIf="formPage.submitted && DepartmentName.invalid">
+                        @if (DepartmentName.errors?.['required']) {
+                        Please Enter the Department Name
+                        }
+                        @else if (DepartmentName.errors?.['maxlength']) {
+                        only 100 charaters are allowed to enter Department Name
+                        }
+                    </small>
+                </div>
+                <div class="field col-6 flex flex-column">
+                    <label for="Semester">No of Semester</label>
+                    <input id="Semester" type="text" placeholder="Semester" [(ngModel)]="model.SemesterNumber"
+                        name="SemesterNumber" required #Semester="ngModel" (keypress)="Validation._onlyNumbers($event)"
+                        variant="filled" pInputText>
+                    <small class="text-red-400" *ngIf="formPage.submitted && Semester.invalid">
+                        @if (Semester.errors?.['required']) {
+                        Please Enter the Department Name
+                        }
+                        @else if (Semester.errors?.['maxlength']) {
+                        only 100 charaters are allowed to enter Department Name
+                        }
+                    </small>
+                </div>
+                <div class="col-12 mt-3 flex-row flex justify-between">
+                    <span class="fw-bold px-3  text-xl">Subject</span>
+
+                </div>
+                <div class="subject-body  col-12">
+                    <form (ngSubmit)="SubFormPage.form.valid &&SubformSubmit(SubFormPage)" #SubFormPage="ngForm">
+                        <div class="formgrid grid mt-4">
+
+                            <div class="field col-6 flex flex-column">
+                                <label for="SubjectName">Subject Name</label>
+                                <input id="SubjectName" type="text" placeholder="Subject Name" required
+                                    (keypress)="Validation.AlphaNumeric($event)" [(ngModel)]="subModel.SubjectName"
+                                    #SubjectName="ngModel" name="SubjectName" maxlength="100" variant="filled"
+                                    pInputText>
+                                <small class="text-red-400" *ngIf="SubFormPage.submitted && SubjectName.invalid">
+                                    @if (SubjectName.errors?.['required']) {
+                                    Please Enter the Subject Name
+                                    }
+                                    @else if (SubjectName.errors?.['maxlength']) {
+                                    only 100 charaters are allowed to enter Subject Name
+                                    }
+                                </small>
+                            </div>
+                            <div class="field col-6 flex flex-column">
+                                <label for="SubjectRemarks">Subject Remarks</label>
+                                <input id="SubjectRemarks" type="text" placeholder="Subject Remarks"
+                                    (keypress)="Validation.AlphaNumeric($event)"
+                                    [(ngModel)]="subModel.SubjectDescription" name="SemesterNumber" #Semester="ngModel"
+                                    variant="filled" pInputText>
+
+                            </div>
+                            <div class="field col-12 flex flex-row-reverse">
+                                <p-button [label]="editMode?'Update':'Add'" [icon]="editMode ?'pi pi-sync':'pi pi-plus'"
+                                    severity="success" class="mx-2" type="submit" />
+                                <p-button label="Clear" icon="pi pi-eraser" severity="info" class="mx-2"
+                                    (onClick)="subclear(SubFormPage)" />
+                            </div>
+                            <div class="col-12 my-3">
+                                <p-table [value]="pageGridList" stripedRows showGridlines
+                                    [tableStyle]="{ 'min-width': '50rem' }">
+                                    <ng-template #header>
+                                        <tr>
+                                            <th class="text-center">Subject Name</th>
+                                            <th class="text-center">Subject Remarks</th>
+                                            <th class="text-center">Action</th>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template #body let-loop>
+                                        <tr>
+                                            <td>{{ loop.SubjectName }}</td>
+                                            <td>{{ loop.SubjectDescription }}</td>
+                                            <td class="text-center">
+                                                <p-button icon="pi pi-pencil" (onClick)="subEdit(loop)" [rounded]="true"
+                                                    severity="success" [text]="true" />
+
+                                                <p-button (onClick)="confirm2($event,loop)" icon="pi pi-trash"
+                                                    [rounded]="true" severity="danger" [text]="true" />
+                                            </td>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template #emptymessage>
+                                        <tr>
+                                            <td class="text-center" colspan="3">No data Found</td>
+                                        </tr>
+                                    </ng-template>
+                                </p-table>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+                <div class="field col-12 mt-2">
+                    <label for="SubjectRemarks">Department Remarks</label>
+                    <textarea variant="filled" rows="5" cols="30" class="w-full" name="DepartmentDescription"
+                        placeholder="Department Remarks" pTextarea [(ngModel)]="model.DepartmentDescription"></textarea>
+                </div>
+            </div>
+
+
+            <div class="field col-12 flex flex-row-reverse">
+                <p-button label="Save" icon="pi pi-check" severity="success" class="mx-2" type="submit" />
+                <p-button label="Clear" icon="pi pi-eraser" (onClick)="Clear(formPage)" severity="info" class="mx-2" />
+                <p-button label="Delete" icon="pi pi-trash" severity="danger" class="mx-2" />
+            </div>
+        </form>
+
+    </div>
+</div>
+<app-search-page *ngIf="PageState ==0" [ApiUrl]="GetApiUrl" (PageMode)="PageMode($event)"
+    (PageRecord)="PageEdit($event)" [PageTitle]="'Department'"></app-search-page>

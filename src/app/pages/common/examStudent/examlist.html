@@ -1,0 +1,68 @@
+<div class="grid justify-center">
+  <div class="col-12 text-center">
+    <h1>Exam List</h1>
+
+  </div>
+  <div class="flex flex-row justify-content-center align-item-center col-12">
+    <div class="col-3 mx-2 m-0 card text-start " style="height: 65vh;overflow-y: scroll;">
+      <div class="col-12 px-3 bg-inherit" style="position: sticky;top: 0;z-index: 10;">
+        <span style="font-size: 25px;">Available Exams</span><br>
+        <span>Select an exam to view details</span>
+      </div>
+      <div class="grid">
+        <div class="col-12">
+          @for (item of ExamList; track $index) {
+          <app-ExamCard [ExamDetail]="item" [SelectedExamGUID]="SelectExamGUID?.ExamGUID"
+            (SelectExam)="SelectedExam($event)"></app-ExamCard>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="col-8 mx-2 m-0 card">
+      @if(SelectExamGUID){
+      <div class="exam-detail-card border">
+        <div>
+          <div class="card-header w-full">
+            <span class="exam-title">{{SelectExamGUID?.ExamName}} </span>
+            <span class="exam-marks">100 marks</span>
+          </div>
+
+          <div class="exam-info mt-4">
+            <div>
+              <i class="pi pi-book"></i> <strong>Subject:</strong> {{SelectExamGUID.SubjectName}}
+            </div>
+            <div>
+              <i class="pi pi-user"></i> <strong>Created By:</strong>
+              {{SelectExamGUID.CreatedByName}}
+            </div>
+            <div>
+              <i class="pi pi-calendar"></i> <strong>Date:</strong> {{SelectExamGUID.ExamDate
+              }}
+            </div>
+            <div>
+              <i class="pi pi-clock"></i> <strong>Duration:</strong>
+              {{SelectExamGUID.ExamDuration}}
+            </div>
+          </div>
+
+          <h3><i class="pi pi-info-circle"></i> Questions Overview</h3>
+          <p>This exam contains {{SelectExamGUID.QuestionCount}} questions.</p>
+
+        </div>
+
+        <button pButton label="Start Exam" *ngIf="SelectExamGUID.ExamStatus == '0'" class="start-exam-btn mt-4"
+          (click)="StartExam()">Start Exam </button>
+
+        <p-message class="mt-4 text-center" styleClass="text-center" *ngIf=" SelectExamGUID.ExamStatus == '1'"
+          severity="success" icon="pi pi-check" text="you Successfully completed your Exam" styleClass="h-full" />
+
+
+      </div>
+      }
+
+
+    </div>`
+  </div>
+
+
+</div>

@@ -1,0 +1,118 @@
+<app-staff-answer-sheet *ngIf="pageState == 0" (PageData)="PageEdit($event)" (PageState)="UpdatePageState($event)">
+
+</app-staff-answer-sheet>
+<p-toast />
+<div *ngIf="pageState != 0">
+    <div class="p-grid">
+        <div class="p-col-12">
+
+            <p-card>
+                <ng-template pTemplate="header">
+                    <div class="flex justify-between align-items-center p-3">
+                        <div>
+                            <button pButton (click)="pageState = 0">
+                                <i class="pi pi-chevron-left"></i>
+                                Back
+                            </button>
+                            <h2>{{ AnswerSheetdata.ExamName }}</h2>
+                        </div>
+                        <div class="flex justify-between align-items-center">
+                            <div class="p-mb-2">
+                                <p-tag severity="info" [value]="'Total Marks: ' + AnswerSheetdata.ExamMark"></p-tag>
+                            </div>
+                            <!-- <div class="timer">
+                                <i class="pi pi-clock"></i>
+                                <span>{{ remainingTime }}</span>
+                            </div> -->
+                        </div>
+                    </div>
+                    <!-- <p-progressBar [value]="progress"></p-progressBar> -->
+                </ng-template>
+
+                <form #examForm="ngForm" (ngSubmit)="submitResult(examForm)">
+
+                    <span *ngIf="QuestionsList.length == 0">no data Found</span>
+                    <div class="col-12 flex flex-row justify-center" *ngIf="QuestionsList.length > 1">
+
+                        <span *ngFor="let question of QuestionsList;let i = index"
+                            [ngClass]="{'bg-blue-400 text-white': i == currentIndex}"
+                            class="border p-3 rounded-border mx-1 cursor-pointer hover:text-white hover:bg-blue-400"
+                            (click)="currentIndex = i">{{i+1}}</span>
+                    </div>
+                    <p-card *ngFor="let question of QuestionsList; let i = index"
+                        [style]="{'display': i === currentIndex ? 'block' : 'none'}"
+                        styleClass="mt-3 mx-2 question-card" styleClass="mt-3 mx-2 question-card">
+                        <ng-template pTemplate="header">
+                            <div class="flex justify-between">
+                                <h3 class="m-4">Question {{ i + 1 }} ({{ question.QuestionMark }} marks)</h3>
+                                <div class="col-2">
+                                    <input type="text" class="text-right" placeholder="Question Mark" pInputText
+                                        name="QuestionResultMark{{question.QuestionGUID}}" required
+                                        #questionMark="ngModel" [customMax]="question.QuestionMark"
+                                        [disabled]="AnswerSheetdata.StatusName?.toLowerCase()=='evaluated'"
+                                        [(ngModel)]="question.QuestionResultMark">
+                                    <span *ngIf="examForm.submitted && questionMark.invalid" class="text-red-400">
+                                        <span *ngIf="questionMark.errors?.['customMax']">
+                                            Question Mark should not more than {{question.QuestionMark}}
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </ng-template>
+
+                        <p>{{ question.QuestionName }}</p>
+
+                        <div [ngSwitch]="question.AnswerTypeName">
+                            <!-- Text answer type -->
+                            <div *ngSwitchCase="'Text'">
+                                <span class="p-float-label mt-4 ">
+                                    <div class="min-h-4" style="height: 100px;
+                                    max-height: 400px;
+                                    overflow: auto;">
+                                        <p>{{question.AnswerText}}</p>
+                                    </div>
+                                </span>
+                                <!--    <small *ngIf="textAnswer.invalid && (textAnswer.dirty || textAnswer.touched)"
+                                    class="p-error">
+                                    Answer is required
+                                </small> -->
+                            </div>
+
+                            <!-- Choose answer type -->
+                            <div *ngSwitchCase="'Choose'" class="grid">
+                                <div class="field-radiobutton mt-2 mx-1 border border-400 col-6 p-3"
+                                    [ngClass]="{'bg-green-400 border-green-500':option.OptionGUID ==question.SelectAnswerGUID}"
+                                    style="border-radius: 10px;" *ngFor="let option of question.Options">
+                                    <i style="color: white;" *ngIf="option.OptionGUID ==question.SelectAnswerGUID"
+                                        class="pi pi-check-circle"></i>
+                                    <label [for]="option.OptionGUID" class="p-ml-2">{{ option.OptionName }}</label>
+                                </div>
+                                <small class="p-error" *ngIf="false">
+                                    Please select an option
+                                </small>
+                            </div>
+                        </div>
+
+                        <ng-template pTemplate="footer">
+                            <div class="flex justify-between">
+                                <p-button label="Previous" icon="pi pi-chevron-left" type="button"
+                                    (onClick)="PreviousQuestion()" [disabled]="currentIndex == 0"></p-button>
+                                <p-button label="Next" icon="pi pi-chevron-right" iconPos="right" type="button"
+                                    (onClick)="nextQuestion()"
+                                    [disabled]="currentIndex == QuestionsList.length-1"></p-button>
+                            </div>
+                        </ng-template>
+                    </p-card>
+
+                    <div class="flex justify-between p-mt-4">
+                        <p-tag value="Result Total Mark: {{ExamTotalMark}}" />
+                        <p-button *ngIf="AnswerSheetdata.StatusName?.toLowerCase()!='evaluated'" label="Submit Result"
+                            icon="pi pi-check" type="submit"></p-button>
+                    </div>
+                </form>
+            </p-card>
+        </div>
+    </div>
+
+
+</div>

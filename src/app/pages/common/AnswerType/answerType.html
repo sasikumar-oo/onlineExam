@@ -1,0 +1,16 @@
+<div class="card" *ngIf="PageState !=0">
+  <div class="card-header">
+    <div class="flex">
+      <div class="col-6 relative">
+        <button (click)="PageState=0" pButton pRipple severity="primary" icon="pi pi-chevron-left">
+
+          <span pButtonLabel>Back</span>
+        </button>
+        <span class="fw-bold px-3 text-xl">Answer Type</span>
+        <p-tag severity="info" class="absolute" [value]="getBadge()" />
+      </div>
+    </div>
+  </div>
+</div>
+<app-search-page *ngIf="PageState ==0" [ApiUrl]="GetApiUrl" (PageMode)="PageMode($event)"
+  (PageRecord)="PageEdit($event)"></app-search-page>

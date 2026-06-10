@@ -1,0 +1,29 @@
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-body">
+            <div class="left-card">
+                <div class="profile-img-container">
+                    <img [src]="profileDetails.ProfileURL ?apiService.BaseUrl + profileDetails.ProfileURL:'./../../../assets/Images/user.png'"
+                        alt="Profile Picture" class="profile-img">
+                </div>
+                <div class="profile-info">
+                    <h1 style="color: black;">{{profileDetails.UserName}} | {{profileDetails.RoleName}}</h1>
+                    <p class="role-department">{{profileDetails.DepartmentName}}</p>
+                </div>
+                <div class="personal-info">
+                    <p><strong>Date of Birth:</strong>{{profileDetails.DOB}}</p>
+                    <p><strong>Gender:</strong> {{profileDetails.GenderName}}</p>
+                    <p><strong>Email:</strong>{{profileDetails.EmailID}}</p>
+                    <p><strong>Phone:</strong> {{profileDetails.PhoneNo}}</p>
+                </div>
+            </div>
+
+            <div class="right-card">
+                <div class="card">
+                    <h3>Additional Details</h3>
+                    <p><strong>Login ID:</strong> 222006765</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

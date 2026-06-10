@@ -1,0 +1,32 @@
+@use './code.scss';
+@use './flags/flags';
+
+::ng-deep p-datepicker .p-datepicker.p-component.p-inputwrapper.p-inputwrapper-filled {
+    width: 100% !important;
+    min-width: 100% !important;
+}
+
+::ng-deep p-datepicker .p-datepicker .p-datepicker-input {
+    width: 100% !important;
+    min-width: 100% !important;
+}
+
+p-select.required {
+    border-right: 2px solid red !important;
+}
+
+p-inputmask .required {
+    border-right: 2px solid red !important;
+}
+
+::ng-deep p-datepicker.p-datepicker.required .p-datepicker-input.p-inputtext {
+    border-right: 2px solid red !important;
+}
+
+::ng-deep p-datepicker .p-datepicker.p-component.p-inputwrapper.p-inputwrapper-filled {
+    width: 100% !important;
+}
+
+::ng-deep p-datepicker .p-datepicker .p-datepicker-input {
+    width: 100% !important;
+}

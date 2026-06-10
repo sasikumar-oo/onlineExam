@@ -1,0 +1,94 @@
+:host ::ng-deep {
+    .p-card {
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+
+        &.question-card {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+
+        }
+    }
+
+    .p-fieldset {
+        margin-bottom: 1.5rem;
+    }
+
+    .p-tag {
+        font-size: 1rem;
+    }
+
+    .timer {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #2196F3;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        i {
+            font-size: 1.5rem;
+        }
+    }
+
+    .p-progressbar {
+        height: 0.5rem;
+    }
+
+    .p-steps {
+        margin-bottom: 2rem;
+
+        .p-steps-item {
+            .p-menuitem-link {
+                background: transparent;
+            }
+        }
+    }
+
+    .p-inputtextarea {
+        transition: all 0.3s ease;
+
+        &:focus {
+            box-shadow: 0 0 0 2px #2196F3;
+        }
+    }
+
+    .p-radiobutton {
+        .p-radiobutton-box {
+            &.p-highlight {
+                border-color: #2196F3;
+                background: #2196F3;
+            }
+        }
+    }
+
+    .p-button {
+        transition: all 0.3s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    .p-speeddial {
+        .p-speeddial-button {
+            width: 4rem;
+            height: 4rem;
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    :host ::ng-deep {
+        .p-steps {
+            display: none;
+        }
+
+        .p-card {
+            .p-card-body {
+                padding: 1rem;
+            }
+        }
+    }
+}

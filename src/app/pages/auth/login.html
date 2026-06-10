@@ -1,0 +1,43 @@
+<app-floating-configurator hidden />
+<p-toast />
+<form #loginForm="ngForm" (ngSubmit)="submit()">
+  <div class="flex justify-content-center align-items-center Bgimage" style="height: 100vh;">
+    <div class="card loginForm w-1/4">
+      <div class="col">
+        <div class="col-12 flex flex-row justify-content-center">
+          <img src="assets/Images/login.png" width="50px" alt="">
+        </div>
+        <div class="col-12 flex flex-row justify-content-center ">
+          <h1 class="text-black">Login</h1>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-black" for="username">Register No</label>
+          <input pInputText id="username" name="userName" placeholder="Register No" [(ngModel)]="model.LoginID"
+            aria-describedby="username-help" autocomplete="off" class="w-full" #loginID="ngModel" required />
+          <small *ngIf="loginForm.submitted && loginID.invalid" class="text-red-400">
+            <span *ngIf="loginID.errors?.['required']">
+              Please Enter your RegisterNo
+            </span>
+          </small>
+        </div>
+        <div class="flex flex-col gap-2 mt-2">
+          <label class="text-black" for="Password">Password</label>
+          <input p-password pInputText id="Password" placeholder="Password" aria-describedby="Password-help"
+            autocomplete="off" name="Password" [(ngModel)]="model.LoginPassword" #password="ngModel" class="w-full"
+            required />
+          <small *ngIf="loginForm.submitted && password.invalid" class="text-red-400">
+            <span *ngIf="password.errors?.['required']">
+              Please Enter your Password
+
+            </span>
+          </small>
+        </div>
+        <div class="flex flex-col gap-2 mt-6">
+          <button pButton pRipple severity="success">
+            <span pButtonLabel>Sign In</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

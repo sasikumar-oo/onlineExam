@@ -1,0 +1,87 @@
+<p-toast />
+<p-confirmdialog />
+<div class="p-grid">
+  <div class="p-col-12">
+
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="flex justify-between align-items-center p-3">
+          <h2>{{ exam.ExamName }}</h2>
+          <div class="flex justify-between align-items-center">
+            <div class="p-mb-2">
+              <p-tag severity="info" [value]="'Total Marks: ' + exam.ExamMark"></p-tag>
+            </div>
+            <div class="timer">
+              <i class="pi pi-clock"></i>
+              <span>{{ remainingTime }}</span>
+            </div>
+          </div>
+        </div>
+        <!-- <p-progressBar [value]="progress"></p-progressBar> -->
+      </ng-template>
+
+      <form #examForm="ngForm" (ngSubmit)="confirmSubmit()">
+
+        <span *ngIf="exam.QuestionList.length == 0">no data Found</span>
+        <p-card *ngFor="let question of exam.QuestionList; let i = index"
+          [style]="{'display': i === currentQuestionIndex ? 'block' : 'none'}" styleClass="mt-3 mx-2 question-card">
+          <ng-template pTemplate="header">
+            <h3>Question {{ i + 1 }} ({{ question.QuestionMark }} marks)</h3>
+          </ng-template>
+
+          <p>{{ question.QuestionName }}</p>
+
+          <div [ngSwitch]="question.AnswerTypeName">
+            <!-- Text answer type -->
+            <div *ngSwitchCase="'Text'">
+              <span class="p-float-label mt-4">
+                <textarea id="answer-{{question.QuestionGUID}}" pTextarea name="answer-{{question.QuestionGUID}}"
+                  variant="filled" [(ngModel)]="getAnswerByQuestionGUID(question.QuestionGUID)!.AnswerText"
+                  (ngModelChange)="updateTextAnswer(question.QuestionGUID, $event); updateProgress()" rows="5"
+                  style="width: 100%" required #textAnswer="ngModel"></textarea>
+                <label for="answer-{{question.QuestionGUID}}">Your Answer</label>
+              </span>
+              <small *ngIf="textAnswer.invalid && (textAnswer.dirty || textAnswer.touched)" class="p-error">
+                Answer is required
+              </small>
+            </div>
+
+            <!-- Choose answer type -->
+            <div *ngSwitchCase="'Choose'" class="flex">
+              <div class="field-radiobutton mt-2 mx-1 border border-400 col-6 p-3" style="border-radius: 10px;"
+                (click)="updateSelectedOption(question.QuestionGUID, option.OptionGUID)"
+                *ngFor="let option of question.Options">
+                <p-radioButton [inputId]="option.OptionGUID" [value]="option.OptionGUID"
+                  name="radio-{{question.OptionGUID}}"
+                  [(ngModel)]="getAnswerByQuestionGUID(question.QuestionGUID)!.SelectedAnswerGUID"
+                  (ngModelChange)="updateSelectedOption(question.QuestionGUID, $event); updateProgress()"
+                  required></p-radioButton>
+                <label [for]="option.OptionGUID" class="p-ml-2">{{ option.OptionName }}</label>
+              </div>
+              <small *ngIf="!getAnswerByQuestionGUID(question.QuestionGUID)!.SelectedAnswerGUID && examForm.submitted"
+                class="p-error">
+                Please select an option
+              </small>
+            </div>
+          </div>
+
+          <ng-template pTemplate="footer">
+            <div class="flex justify-between">
+              <p-button label="Previous" icon="pi pi-chevron-left" (onClick)="previousQuestion()"
+                [disabled]="currentQuestionIndex === 0"></p-button>
+              <p-button label="Next" icon="pi pi-chevron-right" iconPos="right" (onClick)="nextQuestion()"
+                [disabled]="currentQuestionIndex === exam.QuestionList.length - 1"></p-button>
+            </div>
+          </ng-template>
+        </p-card>
+
+        <div class="flex justify-end p-mt-4">
+          <p-button label="Submit Exam" icon="pi pi-check" type="submit"></p-button>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</div>
+
+<p-speedDial [model]="speedailItem" direction="up" [radius]="80" type="quarter-circle" position="bottom-right"
+  buttonClassName="p-button-warning"></p-speedDial>

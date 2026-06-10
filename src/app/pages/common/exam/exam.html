@@ -1,0 +1,204 @@
+<p-toast />
+<app-search-page *ngIf="PageState == 0" [ApiUrl]="GetApiUrl" (PageMode)="PageMode($event)"
+  (PageRecord)="PageEdit($event)" [PageTitle]="'Exam'"></app-search-page>
+<div class="progress-spinner" *ngIf="progressSpinner">
+  <p-progress-spinner strokeWidth="8" fill="transparent" animationDuration=".5s"
+    [style]="{ width: '50px', height: '50px' }" />
+</div>
+<form #examForm="ngForm" (ngSubmit)="examForm.form.valid && SaveExam(examForm)" novalidate>
+  <div class="card" *ngIf="PageState != 0">
+    <div class="card-header">
+      <div class="flex">
+        <div class="col-6 relative">
+          <button (click)="PageState=0" pButton pRipple severity="primary" icon="pi pi-chevron-left">
+
+            <span pButtonLabel>Back</span>
+          </button>
+          <span class="fw-bold px-3 text-xl">Exam</span>
+          <p-tag severity="info" class="absolute" [value]="getBadge()" />
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="grid formgrid">
+        <div class="field col-4 flex flex-column">
+          <label for="Name">Exam Name</label>
+          <input id="Name" type="text" (keypress)="Validation.AlphaNumericWithSpace($event)" placeholder="Exam Name"
+            required [(ngModel)]="model.ExamName" #Name="ngModel" name="Name" maxlength="100" variant="filled"
+            pInputText>
+          <small class="text-red-400" *ngIf="examForm.submitted && Name.invalid">
+            @if (Name.errors?.['required']) {
+            Please Enter the Exam Name
+            }
+            @else if (Name.errors?.['maxlength']) {
+            only 100 charaters are allowed to enter Exam Name
+            }
+          </small>
+        </div>
+        <div class="field col-4 flex flex-column  p-fluid">
+          <label for="ExamDate">Exam Date</label>
+          <p-datepicker [(ngModel)]="model.ExamDate" [showTime]="true" variant="filled" id="ExamDate"
+            className="w-full required " class="required" [iconDisplay]="'input'" [showIcon]="true"
+            inputId="icondisplay" dateFormat="dd/mm/yy" name="ExamDate" required />
+        </div>
+        <div class="field col-2 flex flex-column  p-fluid">
+          <label for="ExamDate">Exam Duration</label>
+
+          <p-inputmask mask="99:99" [(ngModel)]="model.ExamDuration" name="ExamDuration" placeholder="00:00"
+            className="w-full required text-right" required variant="filled" #Duration="ngModel" />
+        </div>
+        <div class="field col-2 flex flex-column">
+          <label for="Mark">Exam Mark</label>
+          <input id="Mark" type="text" (keypress)="Validation._onlyNumbers($event)" placeholder="Exam Mark" required
+            [(ngModel)]="model.ExamMark" #Mark="ngModel" name="Mark" variant="filled" pInputText class="text-right"
+            [customMax]="100">
+          <small class="text-red-400" *ngIf="examForm.submitted && Mark.invalid">
+            @if (Mark.errors?.['required']) {
+            Please Enter the Exam Name
+            }
+            @else if (Mark.errors?.['customMax']) {
+            Exam Mark can't more than 100
+            }
+          </small>
+        </div>
+        <div class="field col-4 flex flex-column  p-fluid">
+          <label for="Department">Department</label>
+          <p-select [options]="DepartmentList" variant="filled" [(ngModel)]="model.DepartmentGUID" optionLabel="Value"
+            placeholder="Select a Department" class="w-full required md:w-56" name="DepartmentGUID" optionValue="ID"
+            [showClear]="true" required #department="ngModel" (ngModelChange)="getsubject($event)" />
+          <small class="text-red-400" *ngIf="examForm.submitted && department.invalid">
+            @if (department.errors?.['required']) {
+            Please Select the Department
+            }
+
+          </small>
+        </div>
+        <div class="field col-4 flex flex-column  p-fluid">
+          <label for="SubjectList">Subject</label>
+          <p-select [options]="SubjectList" variant="filled" [(ngModel)]="model.SubjectGUID" optionLabel="Value"
+            [showClear]="true" placeholder="Select a Subject" class="w-full required md:w-56" name="Subject"
+            optionValue="ID" required #Subject="ngModel" emptyMessage="Please Select Department first" />
+          <small class="text-red-400" *ngIf="examForm.submitted && Subject.invalid">
+            @if (Subject.errors?.['required']) {
+            Please Select the Subject
+            }
+
+          </small>
+        </div>
+        <div class="field col-12 mt-2">
+          <label for="SubjectRemarks">Exam Remarks</label>
+          <textarea variant="filled" rows="5" cols="30" class="w-full" maxlength="255" name="DepartmentDescription"
+            placeholder="Exam Remarks" pTextarea [(ngModel)]="model.ExamMessage"></textarea>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <form #questionForm="ngForm" (ngSubmit)="questionForm.form.valid && addQuestion(questionForm) " novalidate>
+          <div class="flex flex-row justify-content-center ">
+
+            <div class="col-6 mx-2 m-0 card border">
+              <div class="grid">
+                <div class="col-12">
+                  <h2>Question Create</h2>
+                </div>
+                <div class="col-12 ">
+                  <label for="QuestionName" style="font-size: 15px;">Question Text</label>
+                  <textarea [(ngModel)]="submodel.QuestionName" #QuestionName="ngModel" name="QuestionName"
+                    id="QuestionName" variant="filled" rows="5" cols="30" class="w-full" pTextarea></textarea>
+
+                </div>
+                <div class="col-12 ">
+                  <div class="flex flex-row justify-content-between">
+
+                    <div class="col-6 field">
+                      <label style="font-size: 15px;"> Question Type</label>
+                      <div class="flex flex-wrap gap-4 mt-3">
+                        @for (item of AnswerType; track $index) {
+                        <div class="flex items-center gap-2">
+                          <p-radiobutton [(ngModel)]="submodel.AnswerTypeGUID" [inputId]="item.Value"
+                            name="answerType{{$index}}" [value]="item.ID" (ngModelChange)="typeChange(item.Value)" />
+                          <label [for]="item.Value">{{item.Value}}</label>
+                        </div>
+
+                        }
+
+                      </div>
+
+                    </div>
+                    <div class="col-3 field">
+                      <label for="QuestionMark" style="font-size: 15px;"> Mark</label>
+                      <input id="QuestionMark" type="text" placeholder="Mark" [(ngModel)]="submodel.QuestionMark"
+                        name="QuestionMark" #QuestionMark="ngModel" class="w-full text-right"
+                        (keypress)="Validation._onlyNumbers($event)" variant="filled" pInputText>
+
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 flex flex-row justify-content-between" *ngIf="getAnswerType()">
+                  <span style="font-size: 20px;">Answer Options</span>
+                  <p-button label="ADD Option" icon="pi pi-plus-circle" (onClick)="addOption()"
+                    *ngIf="submodel.Options.length < 6 " />
+                </div>
+                <div class="col-12" *ngIf="getAnswerType()">
+                  <div class="grid">
+                    @for (item of submodel.Options; track $index) {
+                    <div class="col-6">
+                      <p-inputgroup>
+                        <input type="text" placeholder="Option Name" [(ngModel)]="item.OptionName"
+                          name="OptionName{{$index}}" #OptionName="ngModel" class="w-full" variant="filled" pInputText>
+                        <p-inputgroup-addon>
+                          <p-button icon="pi pi-trash" (onClick)="deleteOption($index)" severity="secondary"
+                            variant="text" />
+                        </p-inputgroup-addon>
+                      </p-inputgroup>
+                    </div>
+
+                    }
+                  </div>
+                </div>
+                <div class="col-12 text-right">
+                  <p-button [label]="editMode?'Update':'Add'" [icon]="editMode ?'pi pi-sync':'pi pi-plus'"
+                    severity="success" class="mx-2" type="submit" />
+                  <p-button label="Clear" icon="pi pi-eraser" severity="secondary" class="mx-2"
+                    (onClick)="subclear(questionForm)" />
+                </div>
+              </div>
+            </div>
+            <div class="col-2  card border">
+              <span class="fw-bold " style="font-size: 20px;">Question List</span>
+              <div class="col-12" style="height: 450px;overflow-y: scroll;">
+
+                @for (loop of QuestionList; track $index)
+                {
+                <div class="flex flex-row my-2 justify-content-center" (click)="subedit($index)">
+                  <div class="col-10 card border">
+                    <div class="flex justify-between">
+                      <span>Question {{ $index + 1 }}</span>
+                      <p-tag severity="success" value="{{loop.QuestionMark}} Mark" />
+                    </div>
+                    <p class="text-sm line-clamp-2 mt-1">{{ loop.QuestionName }}</p>
+                    <div class="flex justify-between">
+
+                      <p-tag severity="warn" value="{{loop.AnswerTypeGUID | ddIndex:AnswerType}} " />
+                      <p-tag severity="info" *ngIf="loop.Options.length >0" value="options +{{loop.Options.length}} " />
+                      <i class="pi pi-trash text-red" (click)="questionDelete($index)"></i>
+                    </div>
+                  </div>
+                </div>
+                }
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+      <div class="field col-12 flex flex-row-reverse">
+        <p-button label="Save" icon="pi pi-check" severity="success" class="mx-2" type="submit" />
+        <p-button label="Clear" icon="pi pi-eraser" severity="info" class="mx-2" type="button" (onClick)="newForm()" />
+        <p-button label="Delete" icon="pi pi-trash" severity="danger" class="mx-2" type="button"
+          (onClick)="CommonDelete()" />
+      </div>
+    </div>
+  </div>
+</form>

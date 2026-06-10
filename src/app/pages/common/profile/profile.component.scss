@@ -1,0 +1,137 @@
+
+
+.profile-container {
+    font-family: 'Roboto', sans-serif;
+    padding: 30px;
+    // background: linear-gradient(135deg, #f7f7f7, #e0e0e0);
+    border: 1px solid #fffff1;
+    border-radius: 20px;
+    margin: 30px auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Profile Header */
+.profile-header {
+    text-align: center;
+}
+
+.profile-body {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+/* Left Card: Profile Info */
+.left-card {
+    width: 48%;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.profile-img-container {
+    position: relative;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #007bff;
+    object-fit: cover;
+}
+
+.profile-info h1 {
+    font-size: 28px;
+    margin: 5px 0;
+    text-align: center;
+}
+
+.profile-info .role-department {
+    font-size: 16px;
+    color: #555;
+    text-align: center;
+}
+
+.personal-info {
+    font-size: 16px;
+    color: #444; /* Dark grey for better readability */
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+/* Aligning individual details */
+.personal-info p {
+    margin: 8px 0; /* Adding space between lines */
+    font-weight: normal; /* Make sure the text is not too bold */
+}
+
+/* Highlighted strong labels */
+.personal-info strong {
+    color: #007bff; /* Blue color for labels like Date of Birth, Gender, etc. */
+}
+
+/* Optional: You can add hover effect for each p tag */
+.personal-info p:hover {
+    background-color: #f0f8ff; /* Light blue background on hover */
+    border-radius: 5px;
+    padding: 5px;
+}
+
+/* Optional: Make sure this info aligns well in a two-column layout */
+.profile-body {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Right Card: Additional Info */
+.right-card {
+    width: 48%;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.right-card .card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.right-card .card p {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.action-buttons button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.action-buttons button:hover {
+    background-color: #0056b3;
+}
+
+.action-buttons button:focus {
+    outline: none;
+}
