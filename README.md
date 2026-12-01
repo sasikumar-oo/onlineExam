@@ -1,57 +1,61 @@
 # Online Examination Management System
 
-A full-stack web application developed as an academic project to manage online examinations, student participation, question management, answer submissions and examination results.
+A full-stack Online Examination Management System developed using Angular 19, ASP.NET Core Web API and Microsoft SQL Server.
 
-The system consists of an Angular frontend and an ASP.NET Core Web API backend connected to a SQL Server database.
+The application provides examination management, question creation, student exam participation, answer submission and result evaluation through a web-based interface.
 
 ## 🚀 Project Overview
 
-The application provides separate workflows for examination administrators, staff and students. Administrators can manage academic information and examinations, students can attend scheduled examinations, and staff can review submitted answer sheets and enter marks.
+The system is designed to support three main workflows:
 
-## ✨ Key Features
+- Administration of users, departments, subjects and answer types.
+- Creation and management of examinations and questions.
+- Student examination participation, answer submission and result evaluation.
 
-### Administration
-- User management
-- Department and subject management
-- Answer type management
-- User login and password update
+## ✨ Features
+
+### User Management
+- User login
 - User profile management
+- Profile image upload
+- Department and role selection
+- Password update interface
+
+### Department and Subject Management
+- Create and manage departments
+- Add subjects under departments
+- Edit department and subject information
 
 ### Examination Management
-- Create and manage examinations
+- Create and edit examinations
 - Configure examination date and duration
-- Add and manage questions
-- Support text-based and multiple-choice question types
-- Configure question options and marks
-- View examination details
+- Assign examinations to departments and subjects
+- Set total examination marks
+- Create questions with different answer types
+- Configure multiple-choice options and question marks
 
 ### Student Examination
-- View examinations associated with the student's department
-- Start scheduled examinations
+- View available examinations
+- View examination details
+- Answer text-based questions
+- Select multiple-choice answers
 - Navigate between questions
-- Track answer progress
+- Track answer completion progress
 - Countdown examination timer
-- Fullscreen examination interface
-- Browser tab-switch detection
-- Submit answers through the API
+- Fullscreen examination mode
+- Tab-switch detection with automatic exam submission
 
-### Results and Evaluation
+### Answer Evaluation and Results
 - View submitted answer sheets
-- Staff evaluation and manual mark entry
-- Calculate examination totals
+- Staff answer-sheet evaluation
+- Enter marks for individual questions
 - View student examination results
-- Filter results by student and subject
-
-### Additional Functionality
-- User profile image upload
-- Dashboard components and charts
-- API-based communication between frontend and backend
 
 ## 🧰 Technology Stack
 
 ### Frontend
 - Angular 19
-- TypeScript
+- TypeScript 5.6
 - PrimeNG 19
 - Tailwind CSS 3
 - PrimeFlex
@@ -62,69 +66,62 @@ The application provides separate workflows for examination administrators, staf
 - ASP.NET Core Web API
 - C#
 - .NET 8
-- ADO.NET / Microsoft.Data.SqlClient
-- Newtonsoft.Json
-- Swagger / OpenAPI
+- ADO.NET
+- Microsoft.Data.SqlClient
 
 ### Database
 - Microsoft SQL Server
 - Stored Procedures
 
-## 🏗️ Application Architecture
+## 🏗️ System Architecture
 
 ```text
-Student / Staff / Admin
-          |
-          v
- Angular 19 Frontend
-          |
-          | HTTP API Requests
-          v
- ASP.NET Core Web API
-          |
-          v
- Data Access Layer (DAL)
-          |
-          v
-    SQL Server
+          ADMIN / STAFF / STUDENT
+                    |
+                    v
+             ANGULAR 19
+             FRONTEND
+                    |
+              HTTP REQUESTS
+                    |
+                    v
+          ASP.NET CORE WEB API
+                    |
+                    v
+            DATA ACCESS LAYER
+                    |
+                    v
+             SQL SERVER
 ```
 
-## 📁 Project Structure
-
-### Frontend
+## 📂 Project Structure
 
 ```text
 onlineExam/
 ├── src/
-│   ├── app/
-│   │   ├── layout/
-│   │   ├── pages/
-│   │   │   ├── auth/
-│   │   │   ├── common/
-│   │   │   ├── dashboard/
-│   │   │   └── service/
-│   │   └── reusable/
-│   ├── assets/
-│   └── styles.scss
+│   └── app/
+│       ├── layout/
+│       ├── pages/
+│       │   ├── auth/
+│       │   ├── common/
+│       │   ├── dashboard/
+│       │   ├── service/
+│       │   └── uikit/
+│       └── reusable/
 ├── angular.json
-└── package.json
-```
-
-### Backend
-
-```text
-OnlineExamApi/
-├── OnlineExamApi/
-│   ├── Controllers/
-│   ├── Uploads/
-│   ├── Program.cs
-│   └── appsettings.json
-└── OnlineExamDAL/
-    ├── BO/
-    └── DAL/
+├── package.json
+└── README.md
 ```
 
 ## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- Angular CLI
+- .NET 8 SDK
+- Microsoft SQL Server
 
 ### 1. Clone the frontend repository
 
@@ -133,7 +130,7 @@ git clone https://github.com/sasikumar-oo/onlineExam.git
 cd onlineExam
 ```
 
-### 2. Install frontend dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
@@ -141,17 +138,17 @@ npm install
 
 ### 3. Configure the backend API URL
 
-Update the API base URL in:
+Open:
 
 `src/app/pages/service/api.service.ts`
 
-The current development configuration uses:
+Update the API URL to match your backend environment.
+
+The current source uses:
 
 ```typescript
 apiUrl = 'http://localhost:5087/api/';
 ```
-
-Make sure this matches the backend API address.
 
 ### 4. Start the Angular application
 
@@ -159,43 +156,39 @@ Make sure this matches the backend API address.
 ng serve
 ```
 
-Open:
+Open `http://localhost:4200/` in your browser.
 
-`http://localhost:4200/`
+### 5. Start the backend
 
-### 5. Run the backend API
-
-Open the `OnlineExamApi` solution in Visual Studio or navigate to the API project directory and run:
+Clone the backend repository:
 
 ```bash
-dotnet restore
-dotnet run
+git clone https://github.com/sasikumar-oo/onlineExamAPI.git
 ```
 
-### 6. Configure the database
+Configure the SQL Server connection and required database objects, then run the ASP.NET Core API using .NET 8.
 
-- Configure the SQL Server connection string in `appsettings.json`.
-- Make sure the required database and stored procedures are available.
-- Ensure the API can connect to the configured SQL Server instance.
+## 🔗 Related Repository
 
-**Note:** The database schema and stored-procedure scripts need to be supplied separately; they are not included in the uploaded backend archive.
+**Backend API:** [OnlineExamAPI](https://github.com/sasikumar-oo/onlineExamAPI)
 
-## 🔐 Development Notes
-
-- The frontend and backend are configured for local development.
-- The examination interface includes browser fullscreen and tab-switch handling.
-- The backend includes a code execution endpoint; it requires proper sandboxing and security controls before any public deployment.
+**Frontend:** Angular 19
 
 ## 🎓 Project Information
 
-**Project:** Online Examination Management System  
-**Category:** Academic Full-Stack Web Development Project  
-**Developer:** Sasikumar D  
-**Degree:** B.Sc. Computer Science
+- **Project Type:** Academic Project
+- **Degree:** B.Sc. Computer Science
+- **Category:** Full-Stack Web Application
 
 ## 👨‍💻 Developer
 
 **Sasikumar D**
+
+GitHub: [@sasikumar-oo](https://github.com/sasikumar-oo)
+
+---
+
+*Developed as an academic project to explore frontend development, REST API integration, database operations and online examination workflows.*
 
 - GitHub: [sasikumar-oo](https://github.com/sasikumar-oo)
 
