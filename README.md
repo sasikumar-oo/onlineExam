@@ -1,59 +1,204 @@
-# Online Examination System
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.6.
+# Online Examination Management System
 
-## Development server
+A full-stack web application developed as an academic project to manage online examinations, student participation, question management, answer submissions and examination results.
 
-To start a local development server, run:
+The system consists of an Angular frontend and an ASP.NET Core Web API backend connected to a SQL Server database.
+
+## 🚀 Project Overview
+
+The application provides separate workflows for examination administrators, staff and students. Administrators can manage academic information and examinations, students can attend scheduled examinations, and staff can review submitted answer sheets and enter marks.
+
+## ✨ Key Features
+
+### Administration
+- User management
+- Department and subject management
+- Answer type management
+- User login and password update
+- User profile management
+
+### Examination Management
+- Create and manage examinations
+- Configure examination date and duration
+- Add and manage questions
+- Support text-based and multiple-choice question types
+- Configure question options and marks
+- View examination details
+
+### Student Examination
+- View examinations associated with the student's department
+- Start scheduled examinations
+- Navigate between questions
+- Track answer progress
+- Countdown examination timer
+- Fullscreen examination interface
+- Browser tab-switch detection
+- Submit answers through the API
+
+### Results and Evaluation
+- View submitted answer sheets
+- Staff evaluation and manual mark entry
+- Calculate examination totals
+- View student examination results
+- Filter results by student and subject
+
+### Additional Functionality
+- User profile image upload
+- Dashboard components and charts
+- API-based communication between frontend and backend
+
+## 🧰 Technology Stack
+
+### Frontend
+- Angular 19
+- TypeScript
+- PrimeNG 19
+- Tailwind CSS 3
+- PrimeFlex
+- RxJS
+- Chart.js
+
+### Backend
+- ASP.NET Core Web API
+- C#
+- .NET 8
+- ADO.NET / Microsoft.Data.SqlClient
+- Newtonsoft.Json
+- Swagger / OpenAPI
+
+### Database
+- Microsoft SQL Server
+- Stored Procedures
+
+## 🏗️ Application Architecture
+
+```text
+Student / Staff / Admin
+          |
+          v
+ Angular 19 Frontend
+          |
+          | HTTP API Requests
+          v
+ ASP.NET Core Web API
+          |
+          v
+ Data Access Layer (DAL)
+          |
+          v
+    SQL Server
+```
+
+## 📁 Project Structure
+
+### Frontend
+
+```text
+onlineExam/
+├── src/
+│   ├── app/
+│   │   ├── layout/
+│   │   ├── pages/
+│   │   │   ├── auth/
+│   │   │   ├── common/
+│   │   │   ├── dashboard/
+│   │   │   └── service/
+│   │   └── reusable/
+│   ├── assets/
+│   └── styles.scss
+├── angular.json
+└── package.json
+```
+
+### Backend
+
+```text
+OnlineExamApi/
+├── OnlineExamApi/
+│   ├── Controllers/
+│   ├── Uploads/
+│   ├── Program.cs
+│   └── appsettings.json
+└── OnlineExamDAL/
+    ├── BO/
+    └── DAL/
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the frontend repository
+
+```bash
+git clone https://github.com/sasikumar-oo/onlineExam.git
+cd onlineExam
+```
+
+### 2. Install frontend dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure the backend API URL
+
+Update the API base URL in:
+
+`src/app/pages/service/api.service.ts`
+
+The current development configuration uses:
+
+```typescript
+apiUrl = 'http://localhost:5087/api/';
+```
+
+Make sure this matches the backend API address.
+
+### 4. Start the Angular application
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open:
 
-## Code scaffolding
+`http://localhost:4200/`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 5. Run the backend API
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open the `OnlineExamApi` solution in Visual Studio or navigate to the API project directory and run:
 
 ```bash
-ng generate --help
+dotnet restore
+dotnet run
 ```
 
-## Building
+### 6. Configure the database
 
-To build the project run:
+- Configure the SQL Server connection string in `appsettings.json`.
+- Make sure the required database and stored procedures are available.
+- Ensure the API can connect to the configured SQL Server instance.
 
-```bash
-ng build
-```
+**Note:** The database schema and stored-procedure scripts need to be supplied separately; they are not included in the uploaded backend archive.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🔐 Development Notes
 
-## Running unit tests
+- The frontend and backend are configured for local development.
+- The examination interface includes browser fullscreen and tab-switch handling.
+- The backend includes a code execution endpoint; it requires proper sandboxing and security controls before any public deployment.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## 🎓 Project Information
 
-```bash
-ng test
-```
+**Project:** Online Examination Management System  
+**Category:** Academic Full-Stack Web Development Project  
+**Developer:** Sasikumar D  
+**Degree:** B.Sc. Computer Science
 
-## Running end-to-end tests
+## 👨‍💻 Developer
 
-For end-to-end (e2e) testing, run:
+**Sasikumar D**
 
-```bash
-ng e2e
-```
+- GitHub: [sasikumar-oo](https://github.com/sasikumar-oo)
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-"# online-exam-FE" 
+*Built to explore full-stack web application development, API integration, database operations and online examination workflows.*
